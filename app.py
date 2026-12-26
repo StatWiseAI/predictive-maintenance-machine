@@ -189,7 +189,7 @@ with t4:
     fig = px.bar(top, x="risk", y="machine_id", orientation="h",
                  labels={"risk": "Predicted failure risk (next 10 days)", "machine_id": ""},
                  color="risk", color_continuous_scale=[NAVY, ORANGE], range_color=[0, 1])
-    fig.update_yaxes(autorange="rev")
+    fig.update_layout(yaxis=dict(autorange="reversed"))
     st.plotly_chart(style_fig(fig, 460, legend_h=False), use_container_width=True)
     hi = risk[risk["risk"] >= 0.5]
     if len(hi):
